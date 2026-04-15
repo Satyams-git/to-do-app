@@ -1,83 +1,107 @@
 # 🐍 Todo REST API — Multi-Stage Docker Demo
 
-## Ye Project Kya Sikhata Hai?
+## 📌 What Does This Project Teach?
 
-Multi-Stage Docker build ka use karke **production-ready** image banana —
-jisme sirf wahi hoga jo **zaruri** hai.
+This project demonstrates how to use **multi-stage Docker builds** to create a **production-ready container image** that includes only the essential components required to run the application.
 
 ---
 
-## 📁 Files
+## 📁 Project Files
 
-| File | Kaam |
-|------|------|
-| `app.py` | Flask Todo API — CRUD operations |
-| `requirements.txt` | Python dependencies |
-| `Dockerfile` | ⭐ Multi-stage magic |
+| File               | Description                                       |
+| ------------------ | ------------------------------------------------- |
+| `app.py`           | Flask-based Todo API with full CRUD functionality |
+| `requirements.txt` | List of Python dependencies                       |
+| `Dockerfile`       | ⭐ Implements the multi-stage Docker build         |
 
 ---
 
 ## 🐳 Docker Commands
 
-### Step 1 — Image Build karo
+### Step 1 — Build the Image
+
 ```bash
 docker build -t todo-api .
 ```
 
-### Step 2 — Container Run karo
+### Step 2 — Run the Container
+
 ```bash
 docker run -p 5000:5000 todo-api
 ```
 
-### Step 3 — Image size dekho (WOW moment! 😮)
+### Step 3 — Check Image Size
+
 ```bash
 docker images
 ```
 
 ---
 
-## 🧪 API Test karo (curl se)
+## 🧪 Test the API (Using curl)
 
 ```bash
-# Sabhi todos dekho
+# Get all todos
 curl http://localhost:5000/todos
 
-# Naya todo banao
+# Create a new todo
 curl -X POST http://localhost:5000/todos \
   -H "Content-Type: application/json" \
-  -d '{"title": "Docker seekhna hai"}'
+  -d '{"title": "Learn Docker"}'
 
-# Todo complete karo (id=1)
+# Mark todo as complete (id=1)
 curl -X PUT http://localhost:5000/todos/1
 
-# Todo delete karo (id=1)
+# Delete a todo (id=1)
 curl -X DELETE http://localhost:5000/todos/1
 ```
 
 ---
 
-## 🏗️ Multi-Stage Build — Kyun?
+## 🏗️ Why Use Multi-Stage Builds?
 
 ```
 Stage 1 (Builder)          Stage 2 (Runner)
 ─────────────────          ────────────────
 python:3.11                python:3.11-slim
 ~1 GB                      ~60 MB
-pip install karo           Sirf venv copy karo
-                           pip nahi hai!
-                           Build tools nahi hain!
+Install dependencies       Copy only virtual environment
+Includes build tools       No pip or build tools
 ```
-
-### 3 Fayde:
-1. **Chhoti image** — deploy fast hoti hai
-2. **Secure** — unnecessary tools production mein nahi
-3. **Clean** — sirf app ka code aur dependencies
 
 ---
 
-## 🎓 Classroom Discussion Points
+## ✅ Key Benefits
 
-1. `AS builder` aur `AS runner` kyun likhte hain?
-2. `COPY --from=builder` kya karta hai?
-3. `python:3.11` vs `python:3.11-slim` mein kya farak hai?
-4. Agar single stage use karte toh kya hota?
+1. **Smaller Image Size**
+   Faster deployments and reduced storage usage.
+
+2. **Improved Security**
+   No unnecessary tools or packages in the final image.
+
+3. **Cleaner Production Environment**
+   Only application code and required dependencies are included.
+
+---
+
+## 🎓 Discussion Points
+
+1. Why do we use `AS builder` and `AS runner` in a Dockerfile?
+2. What is the purpose of `COPY --from=builder`?
+3. What is the difference between `python:3.11` and `python:3.11-slim`?
+4. What would happen if we used a single-stage build instead?
+
+---
+
+## 🚀 Optional Improvements
+
+* Add Docker Compose for multi-container setup
+* Use environment variables for configuration
+* Add logging and monitoring
+* Deploy on AWS EC2 or Kubernetes
+
+---
+
+## 👨‍💻 Author
+
+Built as a demo project to understand **Docker multi-stage builds** and production optimization.
