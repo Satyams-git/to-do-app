@@ -1,16 +1,16 @@
 # ============================================================
 # 🏗️  STAGE 1 — BUILDER
-#     Yahan dependencies install karte hain
-#     Ye stage sirf build ke liye hai, production mein nahi jayegi
+#     Install dependencies here
+#     This stage is only for building, it won't go to production
 # ============================================================
 FROM python:3.11 AS builder
 
 WORKDIR /app
 
-# Dependencies copy karo aur install karo
+# Copy and install dependencies
 COPY requirements.txt .
 
-# Ek virtual environment banao aur usme install karo
+# Create a virtual environment and install packages
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 RUN pip install --no-cache-dir -r requirements.txt
@@ -18,24 +18,24 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # ============================================================
 # 🚀  STAGE 2 — RUNNER (Production Image)
-#     Yahan sirf zaruri cheezein hain
-#     pip nahi hai, build tools nahi hain — clean & safe!
+#     Only essential things here
+#     No pip, no build tools — clean & safe!
 # ============================================================
 FROM python:3.11-slim AS runner
 
 WORKDIR /app
 
-# Sirf virtual environment copy karo (code nahi, sirf installed packages)
+# Copy only the virtual environment (code not, just installed packages)
 COPY --from=builder /opt/venv /opt/venv
 
-# App ka code copy karo
+# Copy the app code
 COPY app.py .
 
-# Virtual environment use karo
+# Use the virtual environment
 ENV PATH="/opt/venv/bin:$PATH"
 
-# Port expose karo
+# Expose the port
 EXPOSE 5000
 
-# App run karo
+# Run the app
 CMD ["python", "app.py"]
